@@ -1,0 +1,77 @@
+### teste de API /
+GET http://localhost:40000/ HTTP/1.1
+content-type: application/json
+
+### teste de API helloUserGet
+GET http://localhost:40000/helloUserGet/John%20Doe HTTP/1.1
+content-type: application/json
+
+### teste de API helloUserPost
+POST http://localhost:40000/helloUserPost HTTP/1.1
+content-type: application/json
+
+{
+    "username": "John Doe"
+}
+
+### teste de API somar -> 6
+POST http://localhost:40000/somar HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4,
+    "num2": 2
+}
+
+### teste de API subtrair -> 2
+POST http://localhost:40000/subtrair HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4,
+    "num2": 2
+}
+
+### teste de API multiplicar -> 8
+POST http://localhost:40000/multiplicar HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4,
+    "num2": 2
+}
+
+### teste de API dividir -> 2
+POST http://localhost:40000/dividir HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4,
+    "num2": 2
+}
+
+### teste de erro: divisão por zero
+POST http://localhost:40000/dividir HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4,
+    "num2": 0
+}
+
+### teste de erro: campo faltando
+POST http://localhost:40000/somar HTTP/1.1
+content-type: application/json
+
+{
+    "num1": 4
+}
+
+### teste de erro: valor não numérico
+POST http://localhost:40000/somar HTTP/1.1
+content-type: application/json
+
+{
+    "num1": "abc",
+    "num2": 2
+}
