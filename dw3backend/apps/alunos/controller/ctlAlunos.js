@@ -6,14 +6,10 @@ const GetAllAlunos = (req, res) =>
   (async () => {
     let registro = await mdlAlunos.GetAllAlunos();
     for (let i = 0; i < registro.length; i++) {
-      const row = registro[i]; // Current row
-      //@ datanascimento aceita NULL no banco: sem esta verificação o
-      //@ toISOString lança TypeError e derruba o processo do servidor
-      const formattedDate = row.datanascimento
-        ? row.datanascimento.toISOString().split('T')[0]
-        : null;
+      const row = registro[i]; // Current row      
+      const formattedDate = row.datanascimento.toISOString().split('T')[0];
       row.datanascimento = formattedDate;
-
+      
     }
     res.json({ status: "ok", "registro": registro });
   })();
@@ -24,6 +20,12 @@ const GetAlunoByID = (req, res) =>
     let registro = await mdlAlunos.GetAlunoByID(alunoID);
 
 
+    res.json({ status: "ok", "registro": registro });
+  })();
+
+const GetCursosToAlunos = (req, res) =>
+  (async () => {
+    let registro = await mdlAlunos.GetCursosToAlunos();
     res.json({ status: "ok", "registro": registro });
   })();
 
@@ -53,6 +55,7 @@ const DeleteAluno = (request, res) =>
 module.exports = {
   GetAllAlunos,
   GetAlunoByID,
+  GetCursosToAlunos,
   InsertAluno,
   UpdateAluno,
   DeleteAluno
