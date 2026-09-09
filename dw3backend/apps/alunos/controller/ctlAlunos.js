@@ -7,7 +7,11 @@ const GetAllAlunos = (req, res) =>
     let registro = await mdlAlunos.GetAllAlunos();
     for (let i = 0; i < registro.length; i++) {
       const row = registro[i]; // Current row      
-      const formattedDate = row.datanascimento.toISOString().split('T')[0];
+      //@ datanascimento aceita NULL no banco: sem esta verificação o
+      //@ toISOString lança TypeError e derruba o processo do servidor
+      const formattedDate = row.datanascimento
+        ? row.datanascimento.toISOString().split('T')[0]
+        : null;
       row.datanascimento = formattedDate;
       
     }
